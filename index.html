@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Langue de la page : français (aide les lecteurs d'écran et Google) -->
+<html lang="fr">
+<head>
+  <!-- Encodage des caractères : indispensable pour les accents -->
+  <meta charset="UTF-8">
+  <!-- Adapte la page à la largeur de l'écran (téléphone, tablette, PC) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Titre affiché dans l'onglet et dans les résultats Google (≈ 60 caractères max) -->
+  <title>Le Fournil Imaginaire – Boulangerie à Lannion (site de démonstration)</title>
+  <!-- Description affichée sous le titre dans Google (≈ 155 caractères max) -->
+  <meta name="description" content="Site de démonstration réalisé par Tom : boulangerie fictive à Lannion. Pains au levain, viennoiseries et pâtisseries maison. Horaires, adresse et téléphone.">
+  <!-- Démo : on demande à Google de ne pas indexer ce faux commerce -->
+  <meta name="robots" content="noindex">
+
+  <!-- Feuille de style (toute la mise en forme est dans style.css) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Données structurées LocalBusiness (JSON-LD) : fiche d'identité lisible par Google.
+       Toutes les infos ci-dessous sont FICTIVES (site de démonstration). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Le Fournil Imaginaire (démo)",
+    "description": "Boulangerie fictive – site de démonstration.",
+    "telephone": "+33261911234",
+    "email": "contact@example.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 rue de l'Exemple",
+      "addressLocality": "Lannion",
+      "postalCode": "22300",
+      "addressCountry": "FR"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "07:00",
+        "closes": "19:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "07:00",
+        "closes": "13:00"
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Lien caché qui apparaît au clavier (touche Tab) : accessibilité -->
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- Bandeau d'avertissement : indique clairement que c'est une démo -->
+  <div class="bandeau-demo" role="note">
+    Site de démonstration – commerce fictif réalisé par Tom pour son portfolio.
+  </div>
+
+  <!-- ========== EN-TÊTE : nom du commerce + menu ========== -->
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="logo" href="#accueil">Le Fournil <span>Imaginaire</span></a>
+      <!-- Menu de navigation : liens vers les sections de la page -->
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="#produits">Produits</a></li>
+          <li><a href="#infos">Horaires</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ========== SECTION ACCUEIL (la « vitrine » en haut de page) ========== -->
+    <section id="accueil" class="accueil">
+      <div class="conteneur accueil__grille">
+        <div class="accueil__texte">
+          <!-- Un seul h1 par page : le titre le plus important pour Google -->
+          <h1>Boulangerie artisanale à Lannion</h1>
+          <p class="accroche">Pains au levain, viennoiseries pur beurre et pâtisseries maison, cuits chaque matin dans notre fournil.</p>
+          <!-- Boutons d'action : "tel:" lance l'appel sur téléphone -->
+          <div class="boutons">
+            <a class="bouton bouton--plein" href="tel:+33261911234">Appeler le 02 61 91 12 34</a>
+            <a class="bouton bouton--contour" href="#infos">Voir les horaires</a>
+          </div>
+        </div>
+        <!-- Image principale : width/height évitent que la page « saute » au chargement -->
+        <img class="accueil__image" src="images/accueil.svg" width="800" height="600"
+             alt="Illustration de pain (emplacement photo de démonstration)">
+      </div>
+    </section>
+
+    <!-- ========== SECTION PRODUITS : 3 cartes ========== -->
+    <section id="produits" class="section">
+      <div class="conteneur">
+        <h2>Nos produits</h2>
+        <p class="intro">Une sélection qui change au fil des saisons.</p>
+
+        <div class="cartes">
+          <!-- Carte 1 -->
+          <article class="carte">
+            <!-- loading="lazy" : l'image ne se charge que quand on s'en approche -->
+            <img src="images/pains.svg" width="800" height="600" loading="lazy"
+                 alt="Illustration de pains (emplacement photo)">
+            <div class="carte__texte">
+              <h3>Pains</h3>
+              <p>Baguette tradition, pain de campagne au levain, pain aux céréales.</p>
+            </div>
+          </article>
+          <!-- Carte 2 -->
+          <article class="carte">
+            <img src="images/viennoiseries.svg" width="800" height="600" loading="lazy"
+                 alt="Illustration de viennoiseries (emplacement photo)">
+            <div class="carte__texte">
+              <h3>Viennoiseries</h3>
+              <p>Croissants, pains au chocolat et kouign-amann pur beurre.</p>
+            </div>
+          </article>
+          <!-- Carte 3 -->
+          <article class="carte">
+            <img src="images/patisseries.svg" width="800" height="600" loading="lazy"
+                 alt="Illustration de pâtisseries (emplacement photo)">
+            <div class="carte__texte">
+              <h3>Pâtisseries</h3>
+              <p>Far breton, tartes de saison et gâteaux sur commande.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION INFOS PRATIQUES : horaires + adresse ========== -->
+    <section id="infos" class="section section--fonce">
+      <div class="conteneur infos">
+        <div>
+          <h2>Horaires</h2>
+          <!-- Horaires en texte (et pas en image) : lisibles par Google et les lecteurs d'écran -->
+          <table class="horaires">
+            <caption class="visuellement-cache">Horaires d'ouverture</caption>
+            <tbody>
+              <tr><th scope="row">Lundi</th><td>Fermé</td></tr>
+              <tr><th scope="row">Mardi – Samedi</th><td>7 h 00 – 19 h 30</td></tr>
+              <tr><th scope="row">Dimanche</th><td>7 h 00 – 13 h 00</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2>Adresse</h2>
+          <!-- Balise address : adresse en texte -->
+          <address>
+            Le Fournil Imaginaire<br>
+            1 rue de l'Exemple<br>
+            22300 Lannion
+          </address>
+          <!-- Lien Google Maps (s'ouvre dans un nouvel onglet). Pour un vrai client : mettre le lien de sa fiche. -->
+          <a class="bouton bouton--clair" href="https://www.google.com/maps/search/?api=1&amp;query=Lannion"
+             target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION CONTACT (sans formulaire = pas de données à protéger) ========== -->
+    <section id="contact" class="section">
+      <div class="conteneur contact">
+        <h2>Contact &amp; commandes</h2>
+        <p>Pour une commande de gâteau ou une question, appelez-nous ou écrivez-nous.</p>
+        <ul class="contact__liste">
+          <li>Téléphone : <a href="tel:+33261911234">02 61 91 12 34</a></li>
+          <li>E-mail : <a href="mailto:contact@example.com">contact@example.com</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© 2026 Le Fournil Imaginaire – commerce fictif, site de démonstration.</p>
+      <p>
+        <a href="mentions-legales.html">Mentions légales</a> ·
+        Site réalisé par Tom ([À COMPLÉTER : lien ou contact])
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
